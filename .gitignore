@@ -1,0 +1,26 @@
+# Variables de entorno y llaves secretas (CRÍTICO)
+.env
+*.env
+env/
+venv/
+ENV/
+
+# Archivos temporales y cachés de Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+htmlcov/
+.tox/
+.noscript/
+.pytest_cache/
+
+# Datos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Carpetas de configuración del editor (Opcional)
+.vscode/
+.idea/

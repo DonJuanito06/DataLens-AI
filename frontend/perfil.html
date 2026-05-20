@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - DataLens AI</title>
+    <link rel="icon" type="image/png" href="datalens.png">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/jwt-decode@3.1.2/build/jwt-decode.min.js"></script>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <div class="nav-logo">DataLens AI</div>
+        <ul class="nav-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="personas.html">Población</a></li>
+            <li><a href="economia.html">Finanzas</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+            <li id="usuarioContenedor" style="display: none; align-items: center; gap: 10px; cursor: pointer;">
+                <img id="usuarioFoto" src="" alt="Avatar" style="width: 32px; height: 32px; border-radius: 50%; border: 2px solid var(--blue-mid);">
+                <span id="usuarioNombre" style="font-size: 0.9rem; font-weight: 500; color: var(--ink);"></span>
+            </li>
+        </ul>
+    </nav>
+
+    <div class="page-wrap">
+        <div class="page-hero">
+            <div class="eyebrow">Módulo de Usuario</div>
+            <h1>Mi Perfil de Investigador</h1>
+            <p>Gestión de credenciales del Albergue Central y registro de actividad local.</p>
+        </div>
+
+        <section class="upload-section" style="max-width: 600px; margin: 0 auto; text-align: center; padding: 2rem;">
+            <img id="perfilGranFoto" src="" alt="Foto de perfil" style="width: 100px; height: 100px; border-radius: 50%; border: 3px solid var(--blue-mid); margin-bottom: 1rem;">
+            <h2 id="perfilGranNombre" style="margin-bottom: 0.5rem; color: var(--ink);">Cargando usuario...</h2>
+            <p id="perfilGranCorreo" style="color: var(--ink-muted); font-size: 0.95rem; margin-bottom: 1.5rem;">...</p>
+            
+            <div style="background: var(--paper); border: 1px solid var(--border); padding: 1rem; border-radius: 8px; text-align: left; margin-bottom: 1.5rem;">
+                <h4 style="margin-top: 0; color: var(--blue-mid);">Información del Proyecto (CTS)</h4>
+                <p style="font-size: 0.85rem; margin: 0.25rem 0;"><strong>Institución:</strong> Universidad Central (Bogotá D.C.)</p>
+                <p style="font-size: 0.85rem; margin: 0.25rem 0;"><strong>Enfoque ODS:</strong> Ciudades y Comunidades Sostenibles (ODS 11)</p>
+                <p style="font-size: 0.85rem; margin: 0.25rem 0;"><strong>Almacenamiento futuro:</strong> Azure Cosmos DB + Blob Storage</p>
+            </div>
+
+            <button onclick="cerrarSesion()" class="upload-btn" style="background: #dc2626; border-color: #b91c1c; font-size: 0.9rem; padding: 10px 20px;">
+                Cerrar Sesión
+            </button>
+        </section>
+
+        <a href="index.html" class="back-link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5\"><path d=\"M19 12H5M12 19l-7-7 7-7\"/></svg>
+            Volver al panel principal
+        </a>
+    </div>
+
+    <footer>
+        © 2026 Albergue Central · Universidad Central, Bogotá D.C.
+    </footer>
+
+    <script>
+        // Lógica local exclusiva para la vista de perfil
+        window.addEventListener('load', () => {
+            const token = localStorage.getItem("token_datalens");
+            if (!token) {
+                alert("No has iniciado sesión.");
+                window.location.href = "index.html";
+                return;
+            }
+
+            try {
+                const datos = jwt_decode(token);
+                
+                // Pintar navbar corta
+                document.getElementById("usuarioContenedor").style.display = "flex";
+                document.getElementById("usuarioFoto").src = datos.picture;
+                document.getElementById("usuarioNombre").textContent = datos.name.split(" ")[0];
+
+                // Pintar tarjeta central grande
+                document.getElementById("perfilGranFoto").src = datos.picture;
+                document.getElementById("perfilGranNombre").textContent = datos.name;
+                document.getElementById("perfilGranCorreo").textContent = datos.email;
+
+            } catch (e) {
+                localStorage.removeItem("token_datalens");
+                window.location.href = "index.html";
+            }
+        });
+
+        function cerrarSesion() {
+            localStorage.removeItem("token_datalens");
+            alert("Sesión cerrada correctamente.");
+            window.location.href = "index.html";
+        }
+    </script>
+</body>
+</html>
