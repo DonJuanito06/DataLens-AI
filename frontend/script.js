@@ -142,7 +142,8 @@ if (uploadBtn) {
         }
 
         try {
-            const response = await fetch('http://127.0.0.1:5000/analizar', {
+            // Cambiado a ruta relativa para que funcione tanto en local como en Azure
+            const response = await fetch('/analizar', {
                 method: 'POST',
                 headers: headers, // <-- Cabeceras de seguridad inyectadas
                 body: formData
